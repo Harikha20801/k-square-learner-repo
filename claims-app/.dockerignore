@@ -4,41 +4,4 @@ k8s/
 __pycache__/
 *.pyc
 
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 6.0"
-    }
-  }
-}
 
-# Configure AWS Provider
-provider "aws" {
-  profile = "default"
-  region  = "us-east-2"
-}
-
-
-
-# Create EC2 Instance
-resource "aws_instance" "web_server" {
-  ami           = "ami-0d5994d8bd96ddfb9"
-  instance_type = "t3.micro"
-
-  tags = {
-    Name        = "Terraform-WebServer"
-    Environment = "Development"
-    ManagedBy   = "Terraform"
-  }
-}
-
-# Display Instance ID
-output "instance_id" {
-  value = aws_instance.web_server.id
-}
-
-# Display Public IP
-output "public_ip" {
-  value = aws_instance.web_server.public_ip
-}
