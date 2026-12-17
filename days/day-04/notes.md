@@ -44,6 +44,9 @@ return [{**row, "description": row["description"].lower()} for row in rows]
 
 
 
+![Task 1: local v1 test — POST /claims accepted, GET /claims shows original casing](screenshots/01-v1-local-original-case.png)
+![Task 2: local v2 test — GET /claims shows lowercase](screenshots/02-v2-local-lowercase.png)
+
 ## 2. Task 3: v1 on the cluster, 2 replicas
 
 I deleted the instructor's demo Deployment (`kubectl delete deployment claimdeploy`) and applied my own from Git — `k8s/claimdeploy-day4.yaml`:
@@ -65,6 +68,9 @@ $ curl -s http://localhost:30080/info
 ```
 
 
+
+![Task 3: claimdeploy applied from my manifest — rollout succeeded, 2 pods Running](screenshots/03-deploy-v1-2-pods.png)
+![Task 3: /ready ok, claim id 2 created on the cluster, GET in v1 casing, /info replica hostname](screenshots/04-cluster-ready-claims-info.png)
 
 ## 3. Task 4: rolling update v1 → v2 — one command
 
@@ -89,6 +95,8 @@ deployment "claimdeploy" successfully rolled out
 
 
 
+![Task 4: set image to v2 — rollout succeeded, GET /claims now lowercase on the cluster](screenshots/05-rolling-update-v2-lowercase.png)
+
 ## 4. Task 5: rollback — one command, plus what it really does
 
 ```
@@ -108,6 +116,8 @@ I also annotated the rollback so history is readable: `kubectl annotate deployme
 
 
 
+![Task 5: after rollout undo — GET back to original casing, same claim ids](screenshots/07-rollback-original-case.png)
+
 ## 5. Task 6: manual scaling 2 → 5 → 1
 
 ```
@@ -119,6 +129,8 @@ The output that proves scaling is *hiring, not restarting*: after scale-up my or
 `curl /info` repeated landed on different `host` values — the Service spreads requests across replicas (not strict round-robin; two calls can hit the same pod).
 
 
+
+![Task 6: after scaling to 1 — GET still returns both claims](screenshots/08-scale-1-get-intact.png)
 
 ## 6. Task 7: self-healing — two different mechanisms
 
@@ -143,6 +155,8 @@ kubectl exec claimdeploy-566f5c56-zg9gl -- python -c "import urllib.request; url
 After both, `GET /claims` was intact — nobody repaired anything by hand.
 
 
+
+![Task 7: scale to 3 (Pending/ContainerCreating caught), delete 5mpqv, replacement k7mdl Running (RESTARTS 0)](screenshots/09-selfhealing-pod-replacement.png)
 
 ## 7. What clicked for me (my own words)
 
@@ -177,6 +191,8 @@ curl localhost:30080/{ready,claims,info}
 ```
 
 ## 9. Evidence map (submission requirements → where it lives)
+
+All terminal screenshots live in `days/day-04/screenshots/` and are embedded inline in the sections above. Still to add from the browser: the Docker Hub **Tags** page showing `v1` + `v2`.
 
 | Requirement | Proof |
 |---|---|
