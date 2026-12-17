@@ -16,7 +16,7 @@ Today's cluster came with three class-provided objects, and understanding them m
 
 **The label trap I learned about:** the class Service selects `app: claimdeploy`, but my repo's own `k8s/app.yaml` labels pods `app: claimdesk`. If I had deployed that file as-is, the Service would have found zero pods and every request would have died at "reception". So my Day-4 manifest reuses the class label.
 
-> 📸 Screenshot: `kubectl get nodes` (kmaster control-plane + kworker, both Ready)
+
 
 ## 1. Tasks 1–2: two images, one codebase
 
@@ -42,7 +42,7 @@ return [{**row, "description": row["description"].lower()} for row in rows]
 
 **How I edited it without nano:** changed the file on my laptop, committed and pushed to GitHub, then `git pull` on kmaster. Lesson re-learned from Day 3: *if it is not in Git, it is not handed over.* (My first attempt — editing `~/app/main.py` from the home directory — edited a stray empty file, because `COPY app ./app` in the Dockerfile is relative to the folder you build from.)
 
-> 📸 Screenshots: lowercase `GET /claims` (v2, local test) + Docker Hub Tags page showing `v1` and `v2`
+
 
 ## 2. Task 3: v1 on the cluster, 2 replicas
 
@@ -64,7 +64,7 @@ $ curl -s http://localhost:30080/info
 {"env":"dev","host":"claimdeploy-566f5c56-8f96s","pid":1}
 ```
 
-> 📸 Screenshots: 2 pods Running · POST 201 response · GET original casing
+
 
 ## 3. Task 4: rolling update v1 → v2 — one command
 
@@ -87,7 +87,7 @@ deployment "claimdeploy" successfully rolled out
 
 **What came back / what didn't:** the app pods changed identity entirely (new ReplicaSet, `pod-template-hash` `8657749875`), and **both claims survived with the same ids** — because Postgres was never replaced. Contrast with Day 2, where deleting the *postgres* pod lost the data (`emptyDir` dies with the pod). Data survives app upgrades when the data lives outside the thing being replaced.
 
-> 📸 Screenshots: rollout status lines · lowercase `GET /claims` on the cluster (both claims) · new pod names
+
 
 ## 4. Task 5: rollback — one command, plus what it really does
 
@@ -106,7 +106,7 @@ Three details worth retelling:
 
 I also annotated the rollback so history is readable: `kubectl annotate deployment/claimdeploy kubernetes.io/change-cause="rolled back to v1 due to defect in v2" --overwrite` — real teams do this; that's why the CHANGE-CAUSE column exists.
 
-> 📸 Screenshots: `--revision=1` vs `--revision=2` · image check `:v1` · GET original casing again
+
 
 ## 5. Task 6: manual scaling 2 → 5 → 1
 
@@ -118,7 +118,7 @@ The output that proves scaling is *hiring, not restarting*: after scale-up my or
 
 `curl /info` repeated landed on different `host` values — the Service spreads requests across replicas (not strict round-robin; two calls can hit the same pod).
 
-> 📸 Screenshots: 5 pods (with the age column) · 1 pod left · GET intact
+
 
 ## 6. Task 7: self-healing — two different mechanisms
 
@@ -142,7 +142,7 @@ kubectl exec claimdeploy-566f5c56-zg9gl -- python -c "import urllib.request; url
 
 After both, `GET /claims` was intact — nobody repaired anything by hand.
 
-> 📸 Screenshots: watch output after delete (new pod, RESTARTS 0) · watch output after crash (same pod, RESTARTS 1) · final GET
+
 
 ## 7. What clicked for me (my own words)
 
