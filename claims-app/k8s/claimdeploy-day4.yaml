@@ -1,0 +1,37 @@
+# Day 4: ClaimDesk on the class kubeadm cluster.
+#
+# The class already provides:
+#   - postgres.yaml   -> Postgres Deployment + Service "postgres" + Secret "postgres-secret"
+#   - claimsvc.yaml   -> Service "claim-service" (NodePort 30080), selector: app: claimdeploy
+#
+# This file only adds the APP Deployment. The label MUST stay app: claimdeploy,
+# otherwise claim-service finds no pods.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: claimdeploy
+  labels:
+    app: claimdeploy
+spec:
+  replicas: 2                     # Task 3: two copies, one can fail while the other serves
+  selector:
+    matchLabels:
+      app: claimdeploy
+  template:
+    metadata:
+      labels:
+        app: claimdeploy          # the badge claim-service routes on
+    spec:
+      containers:
+        - name: claim
+          image: harikha20801/claimdesk:v1   # Task 4 changes this tag to v2 with kubectl set image
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL            # cluster DB address, from the existing Secret
+              valueFrom:
+                secretKeyRef:
+                  name: claimdesk-secret
+                  key: DATABASE_URL
+            - name: ENABLE_CRASH_ENDPOINT   # Task 7: allows POST /admin/crash on purpose
+              value: "true"
