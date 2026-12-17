@@ -76,7 +76,9 @@ def create_claim(claim: ClaimIn):
 @app.get("/claims", response_model=list[Claim])
 def list_claims(limit: int = 50):
     with get_conn() as conn:
-        return conn.execute("SELECT * FROM claims ORDER BY id DESC LIMIT %s", (limit,)).fetchall()
+        rows = conn.execute("SELECT * FROM claims ORDER BY id DESC LIMIT %s", (limit,)).fetchall()
+    # Day 4 v2: GET /claims shows descriptions in lowercase
+    return [{**row, "description": row["description"].lower()} for row in rows]
 
 
 @app.get("/claims/{claim_id}", response_model=Claim)
