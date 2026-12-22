@@ -24,6 +24,7 @@ TESTS = [
 
     # YOUR TEST: add one line here for the move that must never happen (Job 2).
     ("Documents incomplete", "Paid", "code", 50000,  False),
+    ("Ready for assessment", "Paid",                 "person", 50000,  False),
 ]
 
 passed = 0
