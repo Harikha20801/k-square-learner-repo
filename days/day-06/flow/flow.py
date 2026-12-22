@@ -67,7 +67,4 @@ def can_move(from_state, to_state, who, amount_inr):
     if from_state == "Ready for assessment" and to_state == "Awaiting supervisor" and amount_inr <= SUPERVISOR_LIMIT_INR:
         return False, "Rs 1 lakh or less: the handler decides, no supervisor needed"
 
-    if from_state == "Ready for assessment" and to_state == "Awaiting supervisor" and amount_inr <= SUPERVISOR_LIMIT_INR:
-        return False, "Rs 1 lakh or less: no supervisor needed"
-
     return True, "allowed"
