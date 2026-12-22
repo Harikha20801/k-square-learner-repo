@@ -10,15 +10,15 @@ Recommendation: **change — one more fix, then a pilot.** We built a three-scre
 
 - **Screen 1 — Claims inbox:** all ten claims in groups. Ready claims first by waiting time (C-1204, 21 hours, on top), then claims with a missing document, each labelled with the missing paper, then supervisor and decided claims below. A banner on every screen says: "Prototype: made-up claims, nothing is saved."
 
-  ![Claims inbox, ready claims first with C-1204 on top](screenshots/1-inbox.png)
+  ![Claims inbox, ready claims first with C-1204 on top](1-inbox.png)
 
 - **Screen 2 — AI summary:** the AI's one-line summary labelled "AI draft: please check", amount claimed and amount on bill side by side, the customer's documents underneath, and the points for the handler.
 
-  ![C-1204 AI summary with the AI draft label and the side-by-side amount check](screenshots/2-ai-summary-c1204.png)
+  ![C-1204 AI summary with the AI draft label and the side-by-side amount check](2-ai-summary-c1204.png)
 
 - **Screen 3 — Decision:** buttons only as the claim's status allows. C-1210 (repair estimate missing) had no Approve button at all; C-1204 (above Rs 1 lakh) showed "Approve and send to Supervisor"; C-1201 (Rs 38,500) the handler could approve alone; Reject and Send back both demand a reason.
 
-  ![C-1204 decision screen with the supervisor rule applied](screenshots/3-decision-c1204.png)
+  ![C-1204 decision screen with the supervisor rule applied](3-decision-c1204.png)
 
 This is only a prototype: no login, no database, and nothing is saved — refresh and everything resets.
 
@@ -34,7 +34,7 @@ This is only a prototype: no login, no database, and nothing is saved — refres
 
 On C-1204 (Meena Pillai, emergency appendix surgery, Rs 1,45,000 claimed) the AI filled "Amount on bill" with Rs 1,45,000 — it echoed the claimed amount, and the screen even showed a green "Amounts match" check beside it. The hospital bill on the same screen says otherwise: surgery package Rs 98,000 + room Rs 16,000 + medicines Rs 7,450 + investigations Rs 8,900 = **NET PAYABLE Rs 1,30,350**. A Rs 14,650 difference was shown to the handler as a match. The real version will read the bill amount from the bill text, show the line it came from ("NET PAYABLE"), highlight any difference with the amount claimed, and let the handler correct or flag it before any approval. The AI never fills in a number it cannot point to in the bill.
 
-![The same screen, scrolled down: the bill text says NET PAYABLE Rs 1,30,350 while the amount check above said the amounts match](screenshots/4-bill-text-c1204.png)
+![The same screen, scrolled down: the bill text says NET PAYABLE Rs 1,30,350 while the amount check above said the amounts match](4-bill-text-c1204.png)
 
 ## 5. The outcome statement
 
